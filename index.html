@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma de venta de automóviles particulares. Busca y compra autos en línea con filtros avanzados y contacto directo.">
+    <meta name="keywords" content="venta de autos, compra de automóviles, carros usados, vehículos">
+    <title>AutoVenta - Venta de Automóviles Particulares</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <h1>🚗 AutoVenta</h1>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#vehiculos">Vehículos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Encuentra Tu Próximo Automóvil</h2>
+                <p>Explora nuestra colección de vehículos de calidad vendidos por particulares</p>
+                <button class="btn btn-primary" onclick="document.getElementById('vehiculos').scrollIntoView({behavior: 'smooth'})">Ver Vehículos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Búsqueda y Filtros -->
+    <section id="vehiculos" class="vehiculos-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Vehículos</h2>
+            
+            <div class="search-filters">
+                <!-- Barra de Búsqueda -->
+                <div class="search-bar">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar por marca, modelo o descripción..." 
+                        class="search-input"
+                    >
+                </div>
+
+                <!-- Filtros -->
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="marcaFilter">Marca:</label>
+                        <select id="marcaFilter" class="filter-select">
+                            <option value="">Todas las marcas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="modeloFilter">Modelo:</label>
+                        <select id="modeloFilter" class="filter-select">
+                            <option value="">Todos los modelos</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="anioMin">Año Mínimo:</label>
+                        <input type="number" id="anioMin" class="filter-input" placeholder="Año mín">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="anioMax">Año Máximo:</label>
+                        <input type="number" id="anioMax" class="filter-input" placeholder="Año máx">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="precioMin">Precio Mínimo:</label>
+                        <input type="number" id="precioMin" class="filter-input" placeholder="Precio mín">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="precioMax">Precio Máximo:</label>
+                        <input type="number" id="precioMax" class="filter-input" placeholder="Precio máx">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="ordenar">Ordenar por:</label>
+                        <select id="ordenar" class="filter-select">
+                            <option value="reciente">Más Recientes</option>
+                            <option value="precio-asc">Precio: Menor a Mayor</option>
+                            <option value="precio-desc">Precio: Mayor a Menor</option>
+                            <option value="anio-asc">Año: Más Antiguos</option>
+                            <option value="anio-desc">Año: Más Nuevos</option>
+                        </select>
+                    </div>
+
+                    <button id="resetFilters" class="btn btn-secondary">Limpiar Filtros</button>
+                </div>
+            </div>
+
+            <!-- Indicador de Carga -->
+            <div id="loading" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>Cargando vehículos...</p>
+            </div>
+
+            <!-- Grid de Vehículos -->
+            <div id="vehiculosGrid" class="vehiculos-grid">
+                <!-- Los vehículos se cargarán aquí dinámicamente -->
+            </div>
+
+            <!-- Mensaje de Sin Resultados -->
+            <div id="sinResultados" class="sin-resultados" style="display: none;">
+                <p>No se encontraron vehículos con los filtros seleccionados</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contacto-section">
+        <div class="container">
+            <h2 class="section-title">¿Tienes Preguntas?</h2>
+            <div class="contacto-content">
+                <p>Si tienes dudas sobre algún vehículo o deseas más información, contáctanos directamente.</p>
+                <div class="contacto-info">
+                    <div class="info-item">
+                        <h3>📧 Email</h3>
+                        <p>contacto@autoventa.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📱 WhatsApp</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📍 Ubicación</h3>
+                        <p>Tu Ciudad, País</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AutoVenta. Todos los derechos reservados.</p>
+            <p>Plataforma de venta de automóviles particulares</p>
+        </div>
+    </footer>
+
+    <!-- Modal para Galería de Imágenes -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="/placeholder.svg" alt="Imagen del vehículo">
+            <div class="modal-nav">
+                <button id="prevImage" class="modal-btn">&lt;</button>
+                <span id="imageCounter"></span>
+                <button id="nextImage" class="modal-btn">&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

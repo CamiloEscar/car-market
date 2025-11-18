@@ -1,26 +1,207 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Minimalist palette: Clean whites, elegant blacks, subtle grays */
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.15 0 0);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.92 0 0);
+  --muted-foreground: oklch(0.55 0 0);
+  --accent: oklch(0.3 0.12 30);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.94 0 0);
+  --input: oklch(0.97 0 0);
+  --ring: oklch(0.3 0.12 0);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.08 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.6 0.12 30);
+  --accent-foreground: oklch(0.08 0 0);
+  --destructive: oklch(0.6 0.25 30);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0 0);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.95 0 0);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    outline: none;
+  }
+  body {
+    /* Changed to dark automotive theme with charcoal and silver accents */
+    @apply bg-slate-950 text-slate-50;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  /* Dark scrollbar track for dark theme */
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  /* Silver scrollbar for automotive feel */
+  @apply bg-slate-700 rounded-full hover:bg-slate-600;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Updated hero to premium automotive dark theme */
+.hero-background {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+}
+
+.hero-content {
+  @apply relative z-10 py-16 md:py-28;
+}
+
+.hero-blur {
+  @apply absolute inset-0 overflow-hidden opacity-5;
+}
+
+.hero-blur-element {
+  @apply absolute rounded-full opacity-10 blur-3xl;
+}
+
+/* Improved car card with automotive premium styling */
+.car-card {
+  position: relative;
+  background-color: #1e293b;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  border: 1px solid #334155;
+  transition: all 300ms ease;
+}
+
+.car-card:hover {
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+  border-color: #64748b;
+  transform: translateY(-4px);
+}
+
+.car-card-image {
+  @apply relative aspect-video bg-slate-800 overflow-hidden;
+}
+
+.car-card-image img {
+  @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.car-card:hover .car-card-image img {
+  @apply scale-110;
+}
+
+.car-card-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 transition-opacity duration-300;
+}
+
+.car-card:hover .car-card-overlay {
+  @apply opacity-100;
+}
+
+.car-badge {
+  /* Silver/platinum badge for automotive premium look */
+  @apply absolute top-3 right-3 bg-blue-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg;
+}
+
+.car-price {
+  /* Updated price styling for dark theme */
+  @apply text-2xl md:text-3xl font-bold text-blue-400;
+}
+
+/* Dark theme search input */
+.search-input {
+  @apply w-full px-6 py-3 bg-slate-800 text-slate-50 placeholder-slate-400 focus:outline-none transition-all duration-300 border border-slate-700 focus:border-blue-500;
+}
+
+.search-btn {
+  /* Blue gradient button for automotive theme */
+  @apply absolute right-3 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded transition-all duration-300 shadow-lg hover:shadow-xl;
+}
+
+@layer utilities {
+  .safe-max-w {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
 }
